@@ -1,7 +1,16 @@
 const mongoose = require("mongoose");
 
 const equipmentSchema = new mongoose.Schema({
-  assetCode: { type: String, required: true, unique: true, trim: true, uppercase: true },
+  assetCode: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    uppercase: true,
+    minlength: 2,
+    maxlength: 30,
+    match: /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/
+  },
   name: { type: String, required: true, trim: true, maxlength: 100 },
   category: { type: String, required: true, trim: true },
   location: { type: String, required: true, trim: true },
