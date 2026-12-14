@@ -38,6 +38,7 @@ connectDB()
   .then(() => app.listen(PORT, () => console.log(`API server running at http://localhost:${PORT}`)))
   .catch((error) => {
     console.error("Could not start API. Check that MongoDB Server is running and MONGODB_URI is correct.");
-    console.error(error.message);
+    const details = `${error.name || "Error"}${error.code ? ` (${error.code})` : ""}`;
+    console.error(`Startup failure: ${details}`);
     process.exit(1);
   });
